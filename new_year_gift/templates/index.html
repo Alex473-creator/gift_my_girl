@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С Новым Годом, Любимая! ❄️💖</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div id="snow"></div>
+    <canvas id="hearts-canvas"></canvas>
+
+    <div class="new-year-timer">
+        <div class="timer-box">
+            <h3><i class="fas fa-clock"></i> До Нового {{ next_year }} года:</h3>
+            <div class="timer">
+                <div class="time-unit"><span class="time-number" id="days">{{ days_left }}</span><span class="time-label">дней</span></div>
+                <div class="time-unit"><span class="time-number" id="hours">{{ hours_left }}</span><span class="time-label">часов</span></div>
+                <div class="time-unit"><span class="time-number" id="minutes">{{ minutes_left }}</span><span class="time-label">минут</span></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <header class="header">
+            <h1 class="title">С Новым {{ next_year }} Годом, <span class="her-name">Моя Любимая</span>! 🎄✨</h1>
+            <p class="subtitle">Этот сайт создан специально для тебя, чтобы сказать то, что словами не передать</p>
+            <div class="server-info"><i class="fas fa-server"></i> Специальный сервер запущен в {{ year }} году</div>
+        </header>
+
+        <section class="main-message">
+            <div class="heart-pulse"><i class="fas fa-heart"></i></div>
+            <div class="message-box">
+                <h2><i class="fas fa-star"></i> Ты - мое самое большое чудо в этом году!</h2>
+                <p>Дорогая, в этот волшебный праздник я хочу сказать тебе, что ты — самое прекрасное, что случилось со мной.</p>
+                <div class="button-group">
+                    <button id="compliment-btn" class="btn"><i class="fas fa-gift"></i> Нажми для особого сюрприза!</button>
+                    <button id="api-compliment" class="btn btn-api"><i class="fas fa-random"></i> Случайный комплимент с сервера</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="counter-section">
+            <div class="counter-box">
+                <h3><i class="fas fa-heartbeat"></i> Комплименты для тебя:</h3>
+                <div class="counter" id="compliment-counter">0 / 100</div>
+                <div class="progress-bar"><div class="progress" id="compliment-progress"></div></div>
+                <p class="counter-text">Каждый комплимент — это лишь маленькая часть того, что я чувствую к тебе 💕</p>
+            </div>
+        </section>
+
+        <section class="compliments-section">
+            <h2><i class="fas fa-gem"></i> Почему ты невероятна:</h2>
+            <div class="compliments-container" id="compliments-container"></div>
+            <button id="load-compliments" class="btn btn-secondary"><i class="fas fa-plus"></i> Показать больше комплиментов</button>
+        </section>
+
+        <section class="visual-section">
+            <h2><i class="fas fa-heart"></i> Ты в моем сердце</h2>
+            <div class="visual-grid">
+                <div class="visual-item"><i class="fas fa-heart"></i><p>Ты занимаешь все мое сердце</p></div>
+                <div class="visual-item"><i class="fas fa-sparkles"></i><p>Ты наполняешь мою жизнь светом</p></div>
+                <div class="visual-item"><i class="fas fa-star"></i><p>Ты самая яркая звезда в моей жизни</p></div>
+            </div>
+        </section>
+
+        <section class="wishes-section">
+            <h2><i class="fas fa-star-of-david"></i> Мои пожелания тебе:</h2>
+            <div class="wishes">
+                <div class="wish-card"><div class="wish-icon">💫</div><h3>Счастья</h3><p>Чтобы каждый день приносил улыбку</p></div>
+                <div class="wish-card"><div class="wish-icon">🌠</div><h3>Любви</h3><p>Чтобы ты чувствовала, как сильно я тебя люблю</p></div>
+                <div class="wish-card"><div class="wish-icon">✨</div><h3>Удачи</h3><p>Чтобы все начинания были успешными</p></div>
+                <div class="wish-card"><div class="wish-icon">🌟</div><h3>Здоровья</h3><p>Чтобы ты всегда была полна энергии</p></div>
+            </div>
+        </section>
+
+        <section class="final-message">
+            <div class="final-content">
+                <h2><i class="fas fa-heart"></i> Ты - мое всё</h2>
+                <p>Спасибо, что ты есть в моей жизни. Я хочу прожить новый год рука об руку с тобой.</p>
+                <div class="signature">
+                    <p>Твой любящий парень ❤️</p>
+                    <p class="date">{{ year }} год</p>
+                </div>
+                <div class="server-features">
+                    <p><i class="fas fa-bolt"></i> Этот сайт работает на специальном сервере</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="api-section">
+            <button id="secret-message-btn" class="btn btn-secret"><i class="fas fa-lock"></i> Получить секретное сообщение с сервера</button>
+            <div id="server-response" class="server-response"></div>
+        </section>
+    </div>
+
+    <div id="popup-message" class="popup">
+        <div class="popup-content">
+            <span class="close-popup">&times;</span>
+            <h3>Для самой особенной девушки во вселенной! 💫</h3>
+            <p id="popup-text"></p>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/hearts.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
